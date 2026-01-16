@@ -1,0 +1,308 @@
+/* 🌌 Base Styling */
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: #000;
+  margin: 0;
+  padding: 20px 10px 40px;
+  text-align: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: #f5e8c7;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 1000px;
+  height: 1000px;
+  background: url('images/mandala-bg.png') no-repeat center center;
+  background-size: contain;
+  opacity: 0.28;
+  z-index: 0;
+  animation: rotatePulseMandala 90s linear infinite;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0 25px rgba(255, 215, 0, 0.5))
+    drop-shadow(0 0 40px rgba(255, 215, 0, 0.3))
+    brightness(1.3);
+  transform: translate(-50%, -50%);
+}
+
+@keyframes rotatePulseMandala {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.03); }
+  100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 🎭 Title */
+.title {
+  font-family: 'Cinzel', serif;
+  font-size: 2.2rem;
+  color: gold;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+  animation: floatTitle 4s ease-in-out infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes floatTitle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* 📺 Video */
+#video-player-container {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto 30px;
+  border: 2px solid gold;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+  background: rgba(255, 215, 0, 0.05);
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 1;
+}
+
+#video-player-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 215, 0, 0.12), transparent 70%);
+  z-index: 2;
+  pointer-events: none;
+  animation: ambientGlow 6s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+@keyframes ambientGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.1; }
+}
+
+#main-video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  object-fit: cover;
+  background: black;
+}
+
+/* 🖛️ Card Grid */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  max-width: 740px;
+  margin: 0 auto;
+  padding-bottom: 30px;
+}
+
+/* 🔲 Card Container */
+.icon-container {
+  perspective: 1000px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* ✨ Pulse Ring */
+.pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid gold;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.icon-container.playing .pulse-ring {
+  animation: pulseGlow 1.5s infinite ease-out;
+  opacity: 0.3;
+}
+
+@keyframes pulseGlow {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.6;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.8);
+    opacity: 0;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.1);
+  }
+}
+
+/* 🎭 Emotion Card */
+.icon {
+  width: 100px;
+  height: 120px;
+  background: rgba(255, 215, 0, 0.05);
+  border: 2px solid rgba(255, 215, 0, 0.2);
+  border-radius: 12px;
+  padding: 8px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(255, 215, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+
+.icon:hover,
+.icon.playing {
+  box-shadow: 0 0 10px 2px rgba(255, 215, 0, 0.3),
+              0 0 20px 4px rgba(255, 215, 0, 0.15);
+  transform: scale(1.03);
+}
+
+.icon p {
+  margin: 4px 0 4px;
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  font-size: 1rem;
+  font-weight: normal;
+  color: gold;
+  letter-spacing: 0.5px;
+}
+
+.icon .info {
+  font-size: 0.6rem;
+  color: #e6d8a8;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* 🌊 Ripple */
+.ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 215, 0, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+
+.icon.rippling .ripple {
+  animation: rippleEffect 0.6s ease-out forwards;
+}
+
+@keyframes rippleEffect {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+/* 🎶 Floating Notes */
+#floating-notes {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.note {
+  position: absolute;
+  font-size: 20px;
+  color: gold;
+  opacity: 0.9;
+  animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-200px); opacity: 0; }
+}
+
+/* ✨ Sparkle */
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.25), transparent);
+  border-radius: 50%;
+  z-index: 9999;
+  animation: fadeSparkle 0.6s linear forwards;
+}
+
+@keyframes fadeSparkle {
+  to {
+    transform: translateY(-10px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .icon-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .icon {
+    width: 90px;
+    height: 110px;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  #video-player-container {
+    max-width: 95%;
+  }
+}
+
+@media (max-width: 480px) {
+  .icon-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .icon {
+    width: 85px;
+    height: 100px;
+  }
+
+  .title {
+    font-size: 1.3rem;
+  }
+
+  body::before {
+    width: 600px;
+    height: 600px;
+    opacity: 0.2;
+  }
+}
